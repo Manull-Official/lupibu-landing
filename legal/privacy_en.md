@@ -1,6 +1,6 @@
 
 PRIVACY POLICY
-Version 1.1 dated 15.10.2026
+Version 1.2 dated 18.11.2026
 
 1. INTRODUCTION
 1.1. Lupibu ("We", "Us", "Our") respects your privacy. This Privacy Policy explains how we collect, use, store, share, and protect your personal information when you use the Lupibu mobile application (the "App").
@@ -37,7 +37,7 @@ We collect personal information only to the extent necessary for the App to func
 3. HOW WE USE YOUR INFORMATION
 We use collected information for the following purposes:
 *   **Core Functionality:** To provide sleep tracking, feeding logs, daily routines, and personalized schedule recommendations.
-*   **AI-Powered Features:** To power the AI assistant (answering questions, generating tips) and to transcribe voice input into structured entries. AI features use automated decision-making to generate personalized recommendations based on your child's data. These recommendations are informational only and are not a substitute for medical advice.
+*   **AI-Powered Features:** To power the AI assistant (answering questions about your child's records) and to transcribe voice input into message text. AI features use automated decision-making to generate personalized recommendations based on your child's data. These recommendations are informational only and are not a substitute for medical advice.
 *   **Push Notifications:** To send you sleep reminders, daily tips, one request for feedback in the first days of your free trial, and important updates. You can disable notifications at any time through your device settings.
 *   **Analytics and Improvement:** To understand how the App is used and to improve its features, stability, and performance.
 *   **Technical Support:** To diagnose crashes and resolve technical issues.
@@ -47,7 +47,7 @@ We use collected information for the following purposes:
 4. AI AND AUTOMATED PROCESSING DISCLOSURE
 4.1. The App uses artificial intelligence (Google Gemini AI via Vertex AI) for the following purposes:
 *   **Voice Transcription:** Converting voice recordings into text entries. Audio is processed in real time and is not stored after transcription.
-*   **AI Assistant:** Generating personalized responses, tips, and recommendations based on your child's tracking data.
+*   **AI Assistant:** Answering your questions based on your child's tracking data. With each question the model receives: entries of the last 30 days (sleep, feedings, diapers, solids, and the notes you added to them), every health entry ever logged (vaccinations, doctor visits, medications with the dose you entered, symptoms), the child's name, age and sex, your "About the child" note, the goals you chose at sign-up, the country set on your phone, and the latest messages of the conversation. The child's date of birth, photos, and your contact details are not sent.
 *   **Proactive Insights:** Generating daily observations and suggestions based on patterns in your child's data.
 4.2. **Automated Decision-Making:** The App uses automated algorithms (including AI models and statistical methods) to generate sleep schedule recommendations, bedtime predictions, and wake window estimates. These outputs are informational only. No significant decisions affecting your legal rights are made solely through automated processing.
 4.3. **Human Oversight:** You may contact us at any time to request human review of any automated recommendation or to opt out of AI-powered features.
@@ -64,7 +64,7 @@ We use collected information for the following purposes:
 | Firebase Analytics | Usage analytics | Anonymous usage events, device info | United States |
 | PostHog | Product analytics | Anonymous usage events, device info | EU (Frankfurt, Germany) |
 | Sentry | Crash reporting, sampled session replay (masked text and images) | Error logs, device state, stack traces, anonymized session recordings | United States |
-| Google Gemini AI / Vertex AI | Voice transcription, AI assistant | Voice audio (real-time, not stored), conversation text, child tracking data | United States |
+| Google Gemini AI / Vertex AI | Voice transcription, AI assistant | Voice audio (real-time, not stored), conversation text, the child's entries of the last 30 days and every health entry | United States |
 | Telegram Bot API | Feedback delivery to our support team | Feedback message text, contact (if you provided one), attached screenshots, technical logs (when you submit feedback in-app) | Global (routed through Telegram infrastructure) |
 | Google Workspace (Gmail) | Sending emails from contact@lupibu.com | Email address, name | Global (Google infrastructure) |
 

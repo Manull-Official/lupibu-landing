@@ -1,7 +1,7 @@
 var docs = {
   privacy_en: `
 PRIVACY POLICY
-Version 1.1 dated 15.10.2026
+Version 1.2 dated 18.11.2026
 
 1. INTRODUCTION
 1.1. Lupibu ("We", "Us", "Our") respects your privacy. This Privacy Policy explains how we collect, use, store, share, and protect your personal information when you use the Lupibu mobile application (the "App").
@@ -38,7 +38,7 @@ We collect personal information only to the extent necessary for the App to func
 3. HOW WE USE YOUR INFORMATION
 We use collected information for the following purposes:
 *   **Core Functionality:** To provide sleep tracking, feeding logs, daily routines, and personalized schedule recommendations.
-*   **AI-Powered Features:** To power the AI assistant (answering questions, generating tips) and to transcribe voice input into structured entries. AI features use automated decision-making to generate personalized recommendations based on your child's data. These recommendations are informational only and are not a substitute for medical advice.
+*   **AI-Powered Features:** To power the AI assistant (answering questions about your child's records) and to transcribe voice input into message text. AI features use automated decision-making to generate personalized recommendations based on your child's data. These recommendations are informational only and are not a substitute for medical advice.
 *   **Push Notifications:** To send you sleep reminders, daily tips, one request for feedback in the first days of your free trial, and important updates. You can disable notifications at any time through your device settings.
 *   **Analytics and Improvement:** To understand how the App is used and to improve its features, stability, and performance.
 *   **Technical Support:** To diagnose crashes and resolve technical issues.
@@ -48,7 +48,7 @@ We use collected information for the following purposes:
 4. AI AND AUTOMATED PROCESSING DISCLOSURE
 4.1. The App uses artificial intelligence (Google Gemini AI via Vertex AI) for the following purposes:
 *   **Voice Transcription:** Converting voice recordings into text entries. Audio is processed in real time and is not stored after transcription.
-*   **AI Assistant:** Generating personalized responses, tips, and recommendations based on your child's tracking data.
+*   **AI Assistant:** Answering your questions based on your child's tracking data. With each question the model receives: entries of the last 30 days (sleep, feedings, diapers, solids, and the notes you added to them), every health entry ever logged (vaccinations, doctor visits, medications with the dose you entered, symptoms), the child's name, age and sex, your "About the child" note, the goals you chose at sign-up, the country set on your phone, and the latest messages of the conversation. The child's date of birth, photos, and your contact details are not sent.
 *   **Proactive Insights:** Generating daily observations and suggestions based on patterns in your child's data.
 4.2. **Automated Decision-Making:** The App uses automated algorithms (including AI models and statistical methods) to generate sleep schedule recommendations, bedtime predictions, and wake window estimates. These outputs are informational only. No significant decisions affecting your legal rights are made solely through automated processing.
 4.3. **Human Oversight:** You may contact us at any time to request human review of any automated recommendation or to opt out of AI-powered features.
@@ -65,7 +65,7 @@ We use collected information for the following purposes:
 | Firebase Analytics | Usage analytics | Anonymous usage events, device info | United States |
 | PostHog | Product analytics | Anonymous usage events, device info | EU (Frankfurt, Germany) |
 | Sentry | Crash reporting, sampled session replay (masked text and images) | Error logs, device state, stack traces, anonymized session recordings | United States |
-| Google Gemini AI / Vertex AI | Voice transcription, AI assistant | Voice audio (real-time, not stored), conversation text, child tracking data | United States |
+| Google Gemini AI / Vertex AI | Voice transcription, AI assistant | Voice audio (real-time, not stored), conversation text, the child's entries of the last 30 days and every health entry | United States |
 | Telegram Bot API | Feedback delivery to our support team | Feedback message text, contact (if you provided one), attached screenshots, technical logs (when you submit feedback in-app) | Global (routed through Telegram infrastructure) |
 | Google Workspace (Gmail) | Sending emails from contact@lupibu.com | Email address, name | Global (Google infrastructure) |
 
@@ -136,7 +136,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 `,
   privacy_ru: `
 ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ
-Версия 1.1 от 15.10.2026
+Версия 1.2 от 18.11.2026
 
 1. ВВЕДЕНИЕ
 1.1. Lupibu («Мы», «Нас», «Наш») уважает Вашу конфиденциальность. Настоящая Политика конфиденциальности описывает, как мы собираем, используем, храним, передаём и защищаем Ваши персональные данные при использовании мобильного приложения Lupibu (далее — «Приложение»).
@@ -173,7 +173,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 3. КАК МЫ ИСПОЛЬЗУЕМ ВАШИ ДАННЫЕ
 Мы используем собранные данные в следующих целях:
 *   **Основная функциональность:** Обеспечение трекинга сна, журнала кормлений, учёта ежедневных процедур и персонализированных рекомендаций по расписанию.
-*   **AI-функции:** Обеспечение работы AI-ассистента (ответы на вопросы, генерация советов) и транскрибация голосового ввода в структурированные записи. AI-функции используют автоматизированную обработку для формирования персонализированных рекомендаций на основе данных Вашего ребёнка. Эти рекомендации носят исключительно информационный характер и не являются заменой медицинских консультаций.
+*   **AI-функции:** Обеспечение работы AI-ассистента (ответы на вопросы по записям Вашего ребёнка) и транскрибация голосового ввода в текст сообщения. AI-функции используют автоматизированную обработку для формирования персонализированных рекомендаций на основе данных Вашего ребёнка. Эти рекомендации носят исключительно информационный характер и не являются заменой медицинских консультаций.
 *   **Push-уведомления:** Отправка напоминаний о сне, ежедневных советов, одной просьбы об обратной связи в первые дни пробного периода и важных обновлений. Вы можете отключить уведомления в любой момент через настройки устройства.
 *   **Аналитика и улучшение:** Анализ использования Приложения для улучшения функций, стабильности и производительности.
 *   **Техническая поддержка:** Диагностика сбоев и решение технических проблем.
@@ -183,7 +183,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 4. РАСКРЫТИЕ ИНФОРМАЦИИ ОБ ИСКУССТВЕННОМ ИНТЕЛЛЕКТЕ И АВТОМАТИЗИРОВАННОЙ ОБРАБОТКЕ
 4.1. Приложение использует искусственный интеллект (Google Gemini AI через Vertex AI) для следующих целей:
 *   **Транскрибация голоса:** Преобразование голосовых записей в текстовые записи. Аудио обрабатывается в режиме реального времени и не сохраняется после транскрибации.
-*   **AI-ассистент:** Генерация персонализированных ответов, советов и рекомендаций на основе данных отслеживания Вашего ребёнка.
+*   **AI-ассистент:** Ответы на Ваши вопросы на основе данных отслеживания Вашего ребёнка. С каждым вопросом модели передаются: записи за последние 30 дней (сон, кормления, подгузники, прикорм и Ваши заметки к ним), все записи о здоровье за всё время (прививки, визиты к врачу, лекарства с указанной Вами дозой, симптомы), имя, возраст и пол ребёнка, Ваша заметка «О ребёнке», цели, выбранные при регистрации, страна из настроек телефона и последние сообщения диалога. Дата рождения ребёнка, фотографии и Ваши контактные данные не передаются.
 *   **Проактивные наблюдения:** Формирование ежедневных наблюдений и предложений на основе паттернов в данных Вашего ребёнка.
 4.2. **Автоматизированное принятие решений:** Приложение использует автоматизированные алгоритмы (включая AI-модели и статистические методы) для формирования рекомендаций по режиму сна, прогнозирования времени укладывания и оценки «окон бодрствования». Эти результаты носят исключительно информационный характер. Никакие значимые решения, затрагивающие Ваши законные права, не принимаются исключительно на основе автоматизированной обработки.
 4.3. **Человеческий контроль:** Вы можете в любое время обратиться к нам с просьбой о пересмотре человеком любой автоматизированной рекомендации или отказе от AI-функций.
@@ -200,7 +200,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 | Firebase Analytics | Аналитика использования | Анонимные события использования, данные устройства | США |
 | PostHog | Продуктовая аналитика | Анонимные события использования, данные устройства | ЕС (Франкфурт, Германия) |
 | Sentry | Отчёты об ошибках, выборочное воспроизведение сессий (с маскировкой текста и изображений) | Логи ошибок, состояние устройства, стек вызовов, обезличенные записи сессий | США |
-| Google Gemini AI / Vertex AI | Транскрибация голоса, AI-ассистент | Голосовое аудио (в реальном времени, не сохраняется), текст диалогов, данные отслеживания ребёнка | США |
+| Google Gemini AI / Vertex AI | Транскрибация голоса, AI-ассистент | Голосовое аудио (в реальном времени, не сохраняется), текст диалогов, записи о ребёнке за последние 30 дней и все записи о здоровье | США |
 | Telegram Bot API | Доставка обратной связи нашей службе поддержки | Текст сообщения обратной связи, контакт (если Вы его указали), приложенные скриншоты, технические логи (при отправке фидбека из приложения) | Глобально (маршрутизируется через инфраструктуру Telegram) |
 | Google Workspace (Gmail) | Отправка писем с адреса contact@lupibu.com | Email, имя | Глобально (инфраструктура Google) |
 
@@ -271,7 +271,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 `,
   privacy_kk: `
 ҚҰПИЯЛЫЛЫҚ САЯСАТЫ
-Нұсқа 1.1, 15.10.2026 ж.
+Нұсқа 1.2, 18.11.2026 ж.
 
 1. КІРІСПЕ
 1.1. Lupibu («Біз», «Біздің») сіздің құпиялылығыңызды құрметтейді. Осы Құпиялылық саясаты Lupibu мобильді қосымшасын (бұдан әрі — «Қосымша») пайдалану кезінде біздің сіздің дербес деректеріңізді қалай жинайтынымызды, пайдаланатынымызды, сақтайтынымызды, беретінімізді және қорғайтынымызды түсіндіреді.
@@ -308,7 +308,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 3. ДЕРЕКТЕРІҢІЗДІ ҚАЛАЙ ПАЙДАЛАНАМЫЗ
 Біз жиналған деректерді мынадай мақсаттарда пайдаланамыз:
 *   **Негізгі функционалдық:** Ұйқыны бақылау, тамақтану журналы, күнделікті тәртіпті есепке алу және дербестендірілген кесте бойынша ұсынымдарды қамтамасыз ету.
-*   **AI-функциялар:** AI-ассистенттің жұмысын қамтамасыз ету (сұрақтарға жауап беру, кеңестер беру) және дауыстық енгізуді құрылымдық жазбаларға транскрибациялау. AI-функциялар балаңыздың деректері негізінде дербестендірілген ұсынымдар қалыптастыру үшін автоматтандырылған өңдеуді пайдаланады. Бұл ұсынымдар тек ақпараттық сипатта болып табылады және медициналық кеңестерді алмастырмайды.
+*   **AI-функциялар:** AI-ассистенттің жұмысын қамтамасыз ету (балаңыздың жазбалары бойынша сұрақтарға жауап беру) және дауыстық енгізуді хабарлама мәтініне транскрибациялау. AI-функциялар балаңыздың деректері негізінде дербестендірілген ұсынымдар қалыптастыру үшін автоматтандырылған өңдеуді пайдаланады. Бұл ұсынымдар тек ақпараттық сипатта болып табылады және медициналық кеңестерді алмастырмайды.
 *   **Push-хабарламалар:** Ұйқы еске салғыштарын, күнделікті кеңестерді, сынақ кезеңінің алғашқы күндерінде кері байланыс туралы бір сұрауды және маңызды жаңартуларды жіберу. Хабарламаларды кез келген уақытта құрылғы баптауларынан өшіруге болады.
 *   **Аналитика және жақсарту:** Қосымшаның қалай пайдаланылатынын түсіну және оның функцияларын, тұрақтылығы мен өнімділігін жақсарту.
 *   **Техникалық қолдау:** Ақауларды диагностикалау және техникалық мәселелерді шешу.
@@ -318,7 +318,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 4. ЖАСАНДЫ ИНТЕЛЛЕКТ ЖӘНЕ АВТОМАТТАНДЫРЫЛҒАН ӨҢДЕУ ТУРАЛЫ АҚПАРАТ
 4.1. Қосымша жасанды интеллектті (Vertex AI арқылы Google Gemini AI) мынадай мақсаттарда пайдаланады:
 *   **Дауысты транскрибациялау:** Дауыстық жазбаларды мәтіндік жазбаларға түрлендіру. Аудио нақты уақыт режимінде өңделеді және транскрибациядан кейін сақталмайды.
-*   **AI-ассистент:** Балаңыздың бақылау деректеріне негізделген дербестендірілген жауаптар, кеңестер мен ұсынымдарды генерациялау.
+*   **AI-ассистент:** Балаңыздың бақылау деректеріне негізделген сұрақтарыңызға жауап беру. Әр сұрақпен бірге модельге мыналар жіберіледі: соңғы 30 күндегі жазбалар (ұйқы, тамақтандыру, жөргектер, қосымша тамақ және оларға жазған ескертпелеріңіз), денсаулық туралы барлық жазбалар (екпелер, дәрігерге барулар, Сіз көрсеткен мөлшерімен дәрілер, симптомдар), баланың аты, жасы мен жынысы, «Бала туралы» ескертпеңіз, тіркелу кезінде таңдаған мақсаттарыңыз, телефон баптауларындағы ел және диалогтың соңғы хабарламалары. Баланың туған күні, фотосуреттер және байланыс деректеріңіз жіберілмейді.
 *   **Проактивті байқаулар:** Балаңыздың деректеріндегі заңдылықтарға негізделген күнделікті байқаулар мен ұсыныстарды қалыптастыру.
 4.2. **Автоматтандырылған шешім қабылдау:** Қосымша ұйқы режимі бойынша ұсынымдарды, ұйқыға жату уақытын болжауды және «ояу болу терезелерін» бағалауды қалыптастыру үшін автоматтандырылған алгоритмдерді (AI-модельдерді және статистикалық әдістерді қоса) пайдаланады. Бұл нәтижелер тек ақпараттық сипатта. Сіздің заңды құқықтарыңызға қатысты ешқандай маңызды шешімдер тек автоматтандырылған өңдеу негізінде қабылданбайды.
 4.3. **Адами бақылау:** Сіз кез келген уақытта кез келген автоматтандырылған ұсынымды адамның қарауын сұрау немесе AI-функциялардан бас тарту үшін бізге хабарласа аласыз.
@@ -335,7 +335,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 | Firebase Analytics | Пайдалану аналитикасы | Анонимді пайдалану оқиғалары, құрылғы деректері | АҚШ |
 | PostHog | Өнімдік аналитика | Анонимді пайдалану оқиғалары, құрылғы деректері | ЕО (Франкфурт, Германия) |
 | Sentry | Қателер туралы есептер, іріктемелі сессия қайта ойнату (мәтін мен суреттер маскировкаланған) | Қате журналдары, құрылғы күйі, шақырулар стегі, сессиялардың анонимді жазбалары | АҚШ |
-| Google Gemini AI / Vertex AI | Дауысты транскрибациялау, AI-ассистент | Дауыстық аудио (нақты уақытта, сақталмайды), диалог мәтіні, баланы бақылау деректері | АҚШ |
+| Google Gemini AI / Vertex AI | Дауысты транскрибациялау, AI-ассистент | Дауыстық аудио (нақты уақытта, сақталмайды), диалог мәтіні, соңғы 30 күндегі бала туралы жазбалар және денсаулық туралы барлық жазбалар | АҚШ |
 | Telegram Bot API | Қолдау қызметіне кері байланыс жеткізу | Кері байланыс мәтіні, байланыс (көрсетілсе), тіркелген скриншоттар, техникалық журналдар (қосымшадан фидбэк жіберу кезінде) | Ғаламдық (Telegram инфрақұрылымы арқылы) |
 | Google Workspace (Gmail) | contact@lupibu.com мекенжайынан хаттар жіберу | Email, есім | Ғаламдық (Google инфрақұрылымы) |
 
