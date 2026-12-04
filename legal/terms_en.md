@@ -1,11 +1,12 @@
 
 TERMS OF USE
-Version 1.0 dated 17.04.2026
+Version 1.1 dated 04.12.2026
 
 1. GENERAL PROVISIONS
-1.1. These Terms of Use (hereinafter — "Agreement") constitute a legally binding agreement between the Developer of the mobile application "Lupibu" (hereinafter — "App", "We") and you (hereinafter — "User").
+1.1. These Terms of Use (hereinafter — "Agreement") constitute a legally binding agreement between Individual Entrepreneur Sariyev (ИП Сариев, IIN 920527300136, Republic of Kazakhstan), the developer of the mobile application "Lupibu" (hereinafter — the "Developer", "We"; the application — the "App"), and you (hereinafter — "User").
 1.2. By downloading, installing, or using the App, you agree to be bound by this Agreement. If you do not agree, do not use the App.
 1.3. **Governing Law:** This Agreement is governed by the laws of the Republic of Kazakhstan.
+1.4. You must have reached the age of majority in your country of residence to accept this Agreement.
 
 2. LICENSE GRANT
 2.1. We grant you a revocable, non-exclusive, non-transferable, limited license to use the App solely for your personal, non-commercial purposes strictly in accordance with the terms of this Agreement.
@@ -20,14 +21,14 @@ Version 1.0 dated 17.04.2026
 3.6. Reliance on any information provided by the App is solely at your own risk.
 
 4. USER ACCOUNTS
-4.1. You are responsible for maintaining the confidentiality of your account and password.
+4.1. You are responsible for keeping access to your account secure. You sign in with your Apple ID; we do not store passwords.
 4.2. You agree to accept responsibility for all activities that occur under your account.
 
 5. INTELLECTUAL PROPERTY
 5.1. The App and its original content (excluding content provided by users), features, and functionality are and will remain the exclusive property of the Developer and its licensors.
 
 6. PRIVACY AND PERSONAL DATA
-6.1. Your use of the App is also governed by our **Privacy Policy**, available in the App under Settings > Legal. The Privacy Policy describes in detail what data we collect, how we use it, who we share it with, and your rights.
+6.1. Your use of the App is also governed by our **Privacy Policy**, available in the App under Settings > Legal documents. The Privacy Policy describes in detail what data we collect, how we use it, who we share it with, and your rights.
 6.2. By using the App, you acknowledge that you have read and understood the Privacy Policy.
 6.3. If you are providing data about your child, you confirm that you are the parent or legal guardian and have the authority to consent on their behalf.
 
@@ -42,8 +43,8 @@ If you downloaded the App from the Apple App Store, the following terms apply:
 7.7. **Third Party Beneficiary:** Apple and Apple's subsidiaries are third party beneficiaries of this Agreement.
 
 8. SUBSCRIPTIONS AND PAYMENTS
-8.1. **Free Tier and Lupibu Pro.** Core features of the App are available free of charge. A paid subscription ("Lupibu Pro") unlocks additional features such as advanced analytics, unlimited AI assistant usage, and other premium capabilities described in-app at the time of purchase.
-8.2. **Pricing and Billing.** Current pricing is displayed in the App prior to purchase and may vary by region and currency. As of the version date of this Agreement, Lupibu Pro is offered as a monthly plan (approx. USD 6.99 per month) and an annual plan (approx. USD 39.99 per year), subject to change. All prices are shown inclusive of applicable taxes where required by law.
+8.1. **Lupibu Pro.** Using the App requires a paid subscription ("Lupibu Pro"). What the subscription includes is described in the App at the time of purchase.
+8.2. **Pricing and Billing.** Current prices and subscription periods are displayed in the App prior to purchase and may vary by region and currency. All prices are shown inclusive of applicable taxes where required by law.
 8.3. **Free Trial.** New subscribers may be offered a free trial period (typically 7 days). If you do not cancel before the trial ends, the subscription will automatically convert to a paid subscription and your Apple ID will be charged at the rate shown at the time of sign-up. Trial eligibility is determined by Apple and may be limited to one trial per Apple ID household.
 8.4. **Auto-Renewal.** Subscriptions automatically renew for successive periods of the same length unless auto-renew is turned off at least 24 hours before the end of the current period. Your Apple ID will be charged for renewal within 24 hours before the end of the current period.
 8.5. **Payment Processing.** All subscriptions are sold and billed by Apple through your Apple ID, subject to the Apple Media Services Terms and Conditions. We do not process, store, or have access to your payment card details.
@@ -57,6 +58,8 @@ If you downloaded the App from the Apple App Store, the following terms apply:
 
 10. CHANGES TO THIS AGREEMENT
 10.1. We reserve the right, at our sole discretion, to modify or replace these Terms at any time.
+10.2. The current version and its date are shown at the top of this document.
 
 11. CONTACT INFORMATION
+Individual Entrepreneur Sariyev (ИП Сариев), IIN 920527300136, Republic of Kazakhstan.
 For any questions regarding this Agreement, please contact us at: contact@lupibu.com
