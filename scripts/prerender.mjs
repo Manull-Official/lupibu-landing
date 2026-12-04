@@ -95,9 +95,9 @@ function localizeLanding(lang) {
         `$1${t['meta.description']}$2`
     );
     s = s.replace(/(property="og:title" content=")[^"]*(")/, `$1${t['hero.title']}$2`);
-    s = s.replace(/(property="og:description" content=")[^"]*(")/, `$1${t['hero.subtitle']}$2`);
+    s = s.replace(/(property="og:description" content=")[^"]*(")/, `$1${t['meta.description']}$2`);
     s = s.replace(/(name="twitter:title" content=")[^"]*(")/, `$1${t['hero.title']}$2`);
-    s = s.replace(/(name="twitter:description" content=")[^"]*(")/, `$1${t['hero.subtitle']}$2`);
+    s = s.replace(/(name="twitter:description" content=")[^"]*(")/, `$1${t['meta.description']}$2`);
     s = s.replace(/(property="og:url" content=")[^"]*(")/, `$1${SITE}/${lang}/$2`);
     // The alt of the share card is the page title.
     s = s.replace(/(property="og:image:alt" content=")[^"]*(")/, `$1${t['meta.title']}$2`);

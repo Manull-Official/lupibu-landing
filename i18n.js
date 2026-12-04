@@ -14,7 +14,6 @@ const translations = {
         'hero.b2': 'When did I last feed?',
         'hero.b3': "Why won't my baby sleep?",
         'hero.title': "Help with your baby's routine",
-        'hero.subtitle': "Lupibu is always at hand",
 
         'cmp.title': 'Your day, back in your hands',
         'cmp.without': 'Without Lupibu',
@@ -30,6 +29,7 @@ const translations = {
         'cmp.r5.was': "A day with no routine",
         'cmp.r5.now': "Detailed sleep statistics",
         'cta.note': "iPhone app. 7 days free",
+        'hero.note': "7 days free",
         'footer.tools.link': "Nap time by age",
         'nav.tools': "Nap time",
         'nav.home': "Home",
@@ -70,7 +70,7 @@ const translations = {
         'rev.src': 'From App Store reviews',
         'rev.lang': 'en',
 
-        'sticky.cta': 'Download Lupibu',
+        'sticky.cta': "Try it free for 7 days",
 
         'alt.badge': 'Download on the App Store',
         'alt.qr': 'QR code: Lupibu on the App Store',
@@ -108,6 +108,14 @@ const translations = {
         // 05 Market
         // 06 Status
         // 07 Founder
+        'hero.sleep-forecast.title': "Nap times shift from day to day",
+        'hero.sleep-forecast.subtitle': "The next one shows up ahead of time, based on how your baby slept today",
+        'hero.night-sleep.title': "You can ask at 3 a.m., too",
+        'hero.night-sleep.subtitle': "The answer looks at how your baby has been sleeping and eating",
+        'hero.feeding.title': "At 3 a.m., nobody remembers which side was last",
+        'hero.feeding.subtitle': "One tap starts the timer on the side that's up next",
+        'hero.newborn.title': "The first weeks are a blur",
+        'hero.newborn.subtitle': "Last feeding and last nap are always there to check",
     },
 
     // ============================================
@@ -121,7 +129,6 @@ const translations = {
         'hero.b2': 'Когда кормила?',
         'hero.b3': 'Почему не спит?',
         'hero.title': 'Ваш помощник по\u00a0режиму малыша',
-        'hero.subtitle': 'Lupibu всегда под\u00a0рукой',
 
         'cmp.title': 'Ваш день в Ваших руках',
         'cmp.without': 'Без Lupibu',
@@ -137,6 +144,7 @@ const translations = {
         'cmp.r5.was': "Отсутствие режима",
         'cmp.r5.now': "Расширенная статистика",
         'cta.note': "Приложение для\u00a0iPhone. 7\u00a0дней бесплатно",
+        'hero.note': "7\u00a0дней бесплатно",
         'footer.tools.link': "Расчёт сна",
         'nav.tools': "Расчёт сна",
         'nav.home': "На главную",
@@ -177,7 +185,7 @@ const translations = {
         'rev.src': 'Из отзывов в App Store',
         'rev.lang': 'ru',
 
-        'sticky.cta': 'Скачать Lupibu',
+        'sticky.cta': "Попробовать 7 дней бесплатно",
 
         'alt.badge': 'Загрузите в App Store',
         'alt.qr': 'QR-код: Lupibu в App Store',
@@ -211,6 +219,14 @@ const translations = {
         // 05 Market
         // 06 Status
         // 07 Founder
+        'hero.sleep-forecast.title': "Каждый день время сна разное",
+        'hero.sleep-forecast.subtitle': "Следующее видно заранее, по тому, как спал Ваш малыш",
+        'hero.night-sleep.title': "Ночью тоже есть у кого спросить",
+        'hero.night-sleep.subtitle': "Ответ учтёт, как Ваш малыш спал и ел в последние недели",
+        'hero.feeding.title': "Ночью не до того, чтобы помнить сторону",
+        'hero.feeding.subtitle': "Одно нажатие, и таймер уже идёт с нужной стороны",
+        'hero.newborn.title': "В первые недели всё не упомнить",
+        'hero.newborn.subtitle': "Когда малыш ел и сколько спал, можно посмотреть в любой момент",
     },
 
     // ============================================
@@ -224,7 +240,6 @@ const translations = {
         'hero.b2': 'Қашан тамақтандырдым?',
         'hero.b3': 'Неге ұйықтамайды?',
         'hero.title': 'Сәби режимі бойынша көмекшіңіз',
-        'hero.subtitle': 'Lupibu әрқашан қол астында',
 
         'cmp.title': 'Күніңіз өз қолыңызда',
         'cmp.without': 'Lupibu-сыз',
@@ -240,6 +255,7 @@ const translations = {
         'cmp.r5.was': "Режимнің болмауы",
         'cmp.r5.now': "Кеңейтілген статистика",
         'cta.note': "iPhone қолданбасы. 7\u00a0күн тегін",
+        'hero.note': "7\u00a0күн тегін",
         'footer.tools.link': "Ұйқы есебі",
         'nav.tools': "Ұйқы есебі",
         'nav.home': "Басты бет",
@@ -278,7 +294,7 @@ const translations = {
         'rev.src': 'App Store-дағы пікірлерден',
         'rev.lang': 'ru',
 
-        'sticky.cta': 'Lupibu-ды жүктеу',
+        'sticky.cta': "7 күн тегін байқап көру",
 
         'alt.badge': 'App Store-дан жүктеу',
         'alt.qr': 'QR-код: App Store-дағы Lupibu',

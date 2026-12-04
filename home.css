@@ -54,7 +54,8 @@
     --shadow-warm: 0 20px 40px -26px rgba(110, 60, 30, 0.45);
     --shadow-cool: 0 20px 40px -24px rgba(38, 30, 90, 0.5);
     --shadow-sheet: 0 -18px 50px -20px rgba(20, 18, 60, 0.5);
-    --shadow-cta: 0 14px 28px -12px rgba(110, 45, 20, 0.6);
+    --shadow-cta: 0 12px 24px -12px rgba(30, 20, 40, 0.45);
+    --cta-deep: #C04B29;   /* the coral that carries white text at 4.9:1 */
 
     /* rhythm: one gap between screens, one between a heading and what it heads */
     --gap: 60px;
@@ -110,7 +111,8 @@ img { max-width: 100%; height: auto; }
 .logo-img { display: block; height: 34px; width: auto; }
 /* the way to the calculator: a pill of the same make as the language button, next to it */
 .nav-link { display: none; align-items: center; min-height: 44px; margin: 0 8px 0 auto; padding: 0 14px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.6); font: 700 var(--fs-fine)/1 var(--text); color: var(--ink); text-decoration: none; white-space: nowrap; }
-@media (min-width: 375px) { .nav-link { display: inline-flex; } }
+/* on a phone the top of the page leads nowhere but down: the calculator is in the footer */
+@media (min-width: 900px) { .nav-link { display: inline-flex; } }
 .lang-switcher { position: relative; }
 .lang-toggle {
     display: inline-flex;
@@ -177,7 +179,6 @@ img { max-width: 100%; height: auto; }
     top: var(--y);
     left: var(--x);
     z-index: 1;
-    animation: bob 5.2s ease-in-out var(--d, 0s) infinite alternate;
     pointer-events: none;
 }
 .hang i { display: none; }
@@ -196,7 +197,7 @@ img { max-width: 100%; height: auto; }
 h1, h2 {
     margin: 0 auto;
     text-align: center;
-    font: 800 var(--fs-display)/1.08 var(--display);
+    font: 700 var(--fs-display)/1.08 var(--display);
     letter-spacing: -0.017em;
     text-wrap: balance;
     overflow-wrap: break-word;
@@ -209,7 +210,7 @@ h1, h2 {
 .cta { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }
 .badge { display: inline-block; border-radius: var(--r-s); }
 .badge img { display: block; height: var(--badge); width: auto; }
-.qr { display: none; width: calc(var(--badge) * 1.5 + 12px); height: calc(var(--badge) * 1.5 + 12px); padding: 6px; border-radius: var(--r-s); background: #fff; }
+.qr { display: none; width: var(--badge); height: var(--badge); padding: 4px; border-radius: var(--r-s); background: #fff; }
 
 /* ---------- 1. Hook: her own questions float over her head; beside her, the answer ----------
    Until 10.11 the questions stood over the headline and the felt toys hung over the bears:
@@ -241,8 +242,7 @@ h1, h2 {
     line-height: 1.3;
     color: var(--ink-2);
     box-shadow: var(--shadow-warm);
-    /* each thought pops in, then keeps drifting a few pixels, every one at its own pace */
-    animation: bubble 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both, bob 5.6s ease-in-out infinite alternate;
+    /* her questions are the hook: they are simply there, never hidden behind an entrance that may not play */
 }
 /* Each thought carries the app's own glyph for its subject (Hugeicons: moon-02, baby-bottle, bubble-chat-question)
    on the app's own tint for it. Drawn here, not in the markup: i18n.js replaces a bubble's whole text
@@ -258,30 +258,30 @@ h1, h2 {
 .bubbles span:nth-child(1) {
     --tint: var(--sleep-bg);
     --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237D5BA6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 14.078A8.557 8.557 0 0 1 9.922 2.5C5.668 3.497 2.5 7.315 2.5 11.873a9.627 9.627 0 0 0 9.627 9.627c4.558 0 8.376-3.168 9.373-7.422'/%3E%3C/svg%3E");
-    align-self: flex-start; animation-delay: 0.2s, 1.4s;
+    align-self: flex-start;
 }
 .bubbles span:nth-child(2) {
     --tint: var(--feed-bg);
     --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D95D39' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 10.5s1 2.5 1 5.75c0 1.171-.13 2.245-.296 3.14c-.209 1.124-.313 1.686-.869 2.148S15.617 22 14.292 22H9.708c-1.325 0-1.987 0-2.543-.462s-.66-1.024-.869-2.149A17.3 17.3 0 0 1 6 16.25C6 13 7 10.5 7 10.5'/%3E%3Cpath d='M7 10.51h10c.148-.815-.079-2.388-2.04-3.01c-.465-.148-1.01-.424-1.256-.888a1.64 1.64 0 0 1 .007-1.587a2.067 2.067 0 0 0-1.229-2.938A1.7 1.7 0 0 0 12 2a1.7 1.7 0 0 0-.515.087a2.067 2.067 0 0 0-1.23 2.938c.327.618.225 1.175.008 1.587c-.238.45-.756.85-1.24 1.003C7.672 8.045 6.74 9.068 7 10.51M15 14h2.5M15 18h2.5'/%3E%3C/svg%3E");
-    align-self: flex-end; animation-delay: 0.55s, 2.2s; animation-duration: 0.55s, 6.6s;
+    align-self: flex-end;
 }
 .bubbles span:nth-child(3) {
     --tint: var(--ask-bg);
     --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A8A8C' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 12a9.5 9.5 0 0 1-9.5 9.5c-1.628 0-3.16-.41-4.5-1.131c-1.868-1.007-3.125-.071-4.234.097a.53.53 0 0 1-.456-.156a.64.64 0 0 1-.117-.703c.436-1.025.835-2.969.29-4.607a9.5 9.5 0 0 1-.483-3a9.5 9.5 0 1 1 19 0'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.912 2.064C12.728 12.032 12 12.672 12 13.5'/%3E%3Cpath stroke-width='2.4' d='M12 16.5h.009'/%3E%3C/svg%3E");
-    align-self: center; animation-delay: 0.9s, 3s; animation-duration: 0.55s, 4.9s;
+    align-self: center;
 }
 @keyframes bubble {
-    from { opacity: 0; translate: 0 10px; scale: 0.92; }
-    to { opacity: 1; translate: 0 0; scale: 1; }
+    from { opacity: 0; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
 }
 @keyframes bob {
     from { transform: translateY(0); }
     to { transform: translateY(-4px); }
 }
-/* On a phone the whole first screen must fit what is on show: three thoughts, her, the headline, the line under it
-   and the store badge. Everything but the picture has a fixed height (about 425 px), so the picture takes what is left
+/* On a phone the whole first screen must fit what is on show: three thoughts, her, the headline
+   and the store badge. Everything but the picture has a fixed height (455 px is kept for it), so the picture takes what is left
    of the visible screen (svh: Safari's bars count), between 150 px and its full size. */
-.hero-bears { display: block; width: auto; max-width: min(100%, 640px); max-height: clamp(150px, calc(100vh - 425px), 410px); max-height: clamp(150px, calc(100svh - 425px), 410px); margin: 0 auto; }
+.hero-bears { display: block; width: auto; max-width: min(100%, 640px); max-height: clamp(150px, calc(100vh - 455px), 410px); max-height: clamp(150px, calc(100svh - 455px), 410px); margin: 0 auto; }
 .edge { position: absolute; left: 0; bottom: -1px; z-index: 3; display: block; width: 100%; height: max(64px, 6.25vw); }
 
 /* ---------- 2. Relief: one table, her day without and with ---------- */
@@ -313,7 +313,7 @@ h1, h2 {
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
-.cmp th { padding: 12px 12px 10px; vertical-align: bottom; text-align: center; font: 800 var(--fs-lead)/1.3 var(--display); }
+.cmp th { padding: 12px 12px 10px; vertical-align: bottom; text-align: center; font: 700 var(--fs-lead)/1.3 var(--display); }
 /* the picture's corner follows the card's: its radius less the 12 px between them */
 .cmp th img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; border-radius: calc(var(--r-l) - 12px); }
 /* the «without» side is quieter by its ground and its hollow circles, never by faint letters;
@@ -597,9 +597,9 @@ html:has(.sheet[open]) { overflow: hidden; }
 }
 .quotes { position: relative; display: flex; flex-direction: column; gap: 12px; width: min(100%, 350px); margin: var(--head) auto 0; }
 /* two felt stars from the same toy box as the hero's, pinned to the messages like stickers (a toy may sit askew; text may not) */
-.pin { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(8, 8, 40, 0.45)); animation: bob 5.2s ease-in-out infinite alternate; }
+.pin { position: absolute; z-index: 2; height: auto; pointer-events: none; }
 .pin-a { top: -20px; right: 3%; width: 46px; rotate: 14deg; }
-.pin-b { right: 4%; bottom: 14px; width: 30px; rotate: -12deg; animation-duration: 6.4s; animation-delay: -2s; }
+.pin-b { right: 4%; bottom: 14px; width: 30px; rotate: -12deg; }
 /* a review is quoted word for word: pre-line keeps the writer's own line break */
 .quotes blockquote {
     max-width: 90%;
@@ -624,13 +624,13 @@ html:has(.sheet[open]) { overflow: hidden; }
 .quotes blockquote:nth-child(2) { align-self: flex-end; border-bottom-right-radius: 6px; background: var(--feed-bg); }
 .quotes blockquote:nth-child(3) { align-self: flex-start; max-width: 80%; border-bottom-left-radius: 6px; background: var(--sleep-bg); }
 /* they arrive one after another when the block comes into view (home.js marks it) */
-.quotes.wait blockquote { opacity: 0; translate: 0 14px; scale: 0.95; }
-.quotes.in blockquote { opacity: 1; translate: 0 0; scale: 1; transition: opacity 0.35s, translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25), scale 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+.quotes.wait blockquote { opacity: 0; translate: 0 10px; }
+.quotes.in blockquote { opacity: 1; translate: 0 0; transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), translate 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .quotes.in blockquote:nth-child(2) { transition-delay: 0.25s; }
 .quotes.in blockquote:nth-child(3) { transition-delay: 0.5s; }
 /* the stars land last */
 .quotes.wait .pin { opacity: 0; scale: 0.4; }
-.quotes.in .pin { opacity: 1; scale: 1; transition: opacity 0.3s 0.8s, scale 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.5) 0.8s; }
+.quotes.in .pin { opacity: 1; scale: 1; transition: opacity 0.3s 0.6s, scale 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s; }
 .quotes.in .pin-b { transition-delay: 1s; }
 .voices-src { margin: 16px 0 0; font-size: var(--fs-small); color: var(--on-night); }
 .voices > * { position: relative; z-index: 1; }
@@ -652,7 +652,7 @@ html:has(.sheet[open]) { overflow: hidden; }
         linear-gradient(180deg, rgba(30, 33, 70, 0) calc(100% - 150px), var(--night-2) calc(100% - 24px));
 }
 /* two more layers of stars that fade in and out, each at its own pace; the reviews above lie under the same sky */
-.start::before, .start::after, .voices::before, .voices::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; animation: twinkle 3.8s ease-in-out infinite alternate; }
+.start::before, .start::after, .voices::before, .voices::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; }
 .start::before, .voices::before {
     background-image:
         radial-gradient(1.7px 1.7px at 22% 13%, #fff, transparent 70%),
@@ -661,8 +661,6 @@ html:has(.sheet[open]) { overflow: hidden; }
         radial-gradient(1.3px 1.3px at 7% 55%, #fff, transparent 70%);
 }
 .start::after, .voices::after {
-    animation-duration: 5.6s;
-    animation-delay: -2.4s;
     background-image:
         radial-gradient(1.4px 1.4px at 44% 3%, #fff, transparent 70%),
         radial-gradient(1.6px 1.6px at 78% 24%, #fff, transparent 70%),
@@ -706,9 +704,9 @@ html:has(.sheet[open]) { overflow: hidden; }
     height: 2em;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.14);
-    font: 800 0.94em/1 var(--display);
+    color: var(--cta);
+    font: 700 1.1em/1 var(--display);
+    font-variant-numeric: tabular-nums;
 }
 /* under each store button: what it is and what the first week costs */
 .cta-note { margin: 12px 0 0; font-size: var(--fs-small); color: var(--ink-2); }
@@ -718,11 +716,8 @@ html:has(.sheet[open]) { overflow: hidden; }
     display: block;
     width: min(86%, 440px);
     margin: calc(var(--gap) * 0.5) auto 0;
-    /* the artwork ends in a flat cut under the paws: it melts into the ground instead of showing that edge */
-    -webkit-mask-image: linear-gradient(#000 89%, transparent 99%);
-    mask-image: linear-gradient(#000 89%, transparent 99%);
-    transform-origin: 50% 100%;
-    animation: breathe 4.8s ease-in-out infinite alternate;
+    /* whole, paws and all: a fade over the lower edge read as the two of them sinking into the ground */
+    padding-bottom: 16px;
 }
 @keyframes breathe {
     from { transform: scale(1); }
@@ -734,31 +729,25 @@ html:has(.sheet[open]) { overflow: hidden; }
    A phone stacks both in the middle, one thing a row. A wide screen lays each group out as one row from edge to edge,
    the way the navbar does. Two tones only: what can be pressed is --on-night or white, the copyright is --on-night-2.
    The same rules are repeated in styles.css for the other pages: change both together. */
-.footer { padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); font-size: var(--fs-fine); text-align: center; color: var(--on-night-2); background: var(--night-2); }
-.footer-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.footer-logo { display: block; height: 26px; width: auto; }
-/* in words, what Lupibu is: nowhere else does the page say «для iPhone» in plain text */
-.footer-tag { color: var(--on-night); }
+.footer { padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); font-size: var(--fs-fine); line-height: 1.4; text-align: left; color: var(--on-night-2); background: var(--night-2); }
+/* on a phone everything under the name is one run of small print: the ways to reach us first, then the documents */
+.footer > .container { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+.footer-reach, .footer-base, .footer-legal { display: contents; }
+.footer-top { display: flex; flex-basis: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.footer-logo { display: block; height: 22px; width: auto; }
 /* the group names stay for a screen reader; to the eye the links speak for themselves */
 .footer-col-label { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .footer-link { color: var(--on-night); text-decoration: none; }
 .footer-link:hover { color: #fff; }
-.footer-reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 22px; margin-top: 4px; }
-.footer-reach .footer-link { padding: 10px 0; font-size: var(--fs-small); font-weight: 700; color: #fff; }
-/* on a phone the three icons take a row of their own; they are the app's icon set, one line weight for all three */
-.footer-social { display: flex; justify-content: center; gap: 6px; flex-basis: 100%; margin-top: -4px; }
-.social-link { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-night); }
+.footer-reach .footer-link { padding: 3px 0; font-weight: 600; }
+/* the three networks sit beside the name; they are the app's icon set, one line weight for all three */
+.footer-social { display: flex; gap: 0; margin-right: -10px; }
+.social-link { display: grid; place-items: center; width: 40px; height: 40px; color: var(--on-night); }
 .social-link:hover { color: #fff; }
-.social-link svg { width: 22px; height: 22px; }
-.footer-base { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-/* the documents, one a row: on a phone two of the four Russian names do not fit side by side */
-.footer-legal { display: grid; justify-content: center; justify-items: center; }
-.footer-legal .footer-link { padding: 5px 0; }
-.footer-copyright { margin-top: 8px; }
-@media (min-width: 600px) and (max-width: 899px) {
-    /* a tablet upright has room for the documents two by two */
-    .footer-legal { grid-template-columns: auto auto; column-gap: 36px; justify-items: start; }
-}
+.social-link svg { width: 20px; height: 20px; }
+.footer-legal .footer-link { padding: 3px 0; color: var(--on-night-2); }
+.footer-copyright { margin: 0; padding: 3px 0; }
 
 /* ---------- sticky store button (phones) ---------- */
 .sticky-cta { display: none; }
@@ -795,7 +784,7 @@ html:has(.sheet[open]) { overflow: hidden; }
         text-align: left;
     }
     /* the four toys hang on threads from the top of the page, one group in the empty air between the headline and the scene */
-    .hang { top: 0; display: flex; flex-direction: column; align-items: center; rotate: none; transform-origin: 50% 0; animation: sway 7s ease-in-out var(--d, 0s) infinite alternate; }
+    .hang { top: 0; display: flex; flex-direction: column; align-items: center; rotate: none; transform-origin: 50% 0; }
     .hang i { display: block; width: 1.5px; height: var(--l); background: rgba(120, 86, 60, 0.32); }
     .hang img { margin-top: -2px; }
     .hang-cloud, .hang-star { display: flex; }
@@ -872,18 +861,20 @@ html:has(.sheet[open]) { overflow: hidden; }
     .start-bears { width: min(60%, clamp(440px, 32vw, 500px)); }
     /* each group is one row: the name on the left and the ways to reach us on the right, as in the navbar;
        below, the documents on the left and the copyright on the right */
-    .footer { padding: 20px max(48px, calc(50% - 660px)) 18px; text-align: left; }
+    .footer { padding: 12px max(48px, calc(50% - 660px)) 12px; text-align: left; }
+    .footer > .container { display: block; }
+    .footer-reach { display: flex; }
     .footer-top, .footer-base { display: flex; align-items: center; justify-content: space-between; column-gap: 32px; }
     /* four things to reach on the right: on a narrow window they drop under the brand whole, never break inside */
     .footer-top { flex-wrap: wrap; }
-    .footer-reach .footer-link, .footer-tag { white-space: nowrap; }
+    .footer-reach .footer-link { white-space: nowrap; }
     .footer-brand { flex-direction: row; align-items: center; gap: 14px; }
     .footer-logo { height: 28px; }
-    .footer-reach { flex-wrap: nowrap; column-gap: 28px; margin: 0 0 0 auto; }
+    .footer-reach { flex-wrap: wrap; column-gap: 28px; margin: 0; }
     .footer-social { flex-basis: auto; margin: 0 -11px 0 -6px; }
-    .footer-base { flex-wrap: wrap; margin-top: 8px; padding-top: 4px; }
+    .footer-base { flex-wrap: wrap; margin-top: 4px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .footer-legal { display: flex; flex-wrap: wrap; column-gap: 26px; }
-    .footer-legal .footer-link { padding: 10px 0; }
+    .footer-legal .footer-link { padding: 6px 0; }
     .footer-copyright { margin: 0; white-space: nowrap; }
 }
 
@@ -902,20 +893,25 @@ html:has(.sheet[open]) { overflow: hidden; }
         transition: transform 0.3s;
     }
     .sticky-cta.visible { transform: none; }
-    /* at the very end of the page it would lie over the footer's last line */
-    body.end-on .sticky-cta { transform: translateY(110%); }
+    /* the button stays to the end, so the footer leaves room under its last line */
+    .footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
     .sticky-cta-btn {
         display: block;
-        padding: 14px;
-        border-radius: var(--r-pill);
-        background: var(--cta);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--cta-deep);
         color: #fff;
-        text-align: center;
         text-decoration: none;
-        font: 800 var(--fs-body)/1.3 var(--display);
+        font: 700 var(--fs-body)/1 var(--display);
         pointer-events: auto;
         box-shadow: var(--shadow-cta);
     }
+    .sticky-cta-btn svg { width: 18px; height: 18px; }
+    .sticky-cta-btn:active { transform: scale(0.98); }
 }
 
 @media (max-width: 560px) {

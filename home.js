@@ -323,7 +323,29 @@
     // The reviews stay in the language they were written in, whatever the page's own: a screen reader is told which.
     function voices() { var q = $('quotes'); if (q) q.lang = t('rev.lang') || lang(); }
 
+    // The headline answers the ad she tapped: an ad's address carries utm_content=<ad group>, and a group with
+    // its own lines (hero.<group>.title / .subtitle in i18n.js) puts them in place of the default ones.
+    // The keys are switched, not only the texts, so a change of language keeps the same answer.
+    function matchAd() {
+        var group;
+        try { group = (new URLSearchParams(location.search).get('utm_content') || '').toLowerCase().replace(/[^a-z0-9-]/g, ''); } catch (e) { return; }
+        if (!group) return;
+        var dict = translations[lang()] || translations.ru;
+        var title = document.querySelector('[data-i18n="hero.title"]'), key = 'hero.' + group;
+        if (!title || !dict[key + '.title']) return;
+        title.setAttribute('data-i18n', key + '.title');
+        title.textContent = dict[key + '.title'];
+        // The home page has no line under the headline; an ad group brings its own.
+        if (!dict[key + '.subtitle']) return;
+        var lead = document.createElement('p');
+        lead.className = 'lead';
+        lead.setAttribute('data-i18n', key + '.subtitle');
+        lead.textContent = dict[key + '.subtitle'];
+        title.insertAdjacentElement('afterend', lead);
+    }
+
     function start() {
+        matchAd();
         brand();
         voices();
         if (hasTool) tool();
@@ -351,14 +373,6 @@
         new MutationObserver(function () { brand(); voices(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
         if (!('IntersectionObserver' in window)) return;
-
-        // The sticky store button (main.js) shows whenever no store badge is on screen: one rule, so it comes once
-        // and goes once. It used to step aside for the tool as well, and then it blinked in and out down the page.
-        // It hides only at the very end of the page, where it would lie over the footer's last line.
-        var last = document.querySelector('.footer-copyright');
-        if (last) new IntersectionObserver(function (entries) {
-            document.body.classList.toggle('end-on', entries[0].isIntersecting);
-        }).observe(last);
 
         // A little life as she scrolls: the checks of the table tick in one by one, the tool's two rows nod
         // (they are the things to press), the reviews arrive like messages, the phone rises into place.

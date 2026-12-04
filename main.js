@@ -78,21 +78,13 @@ function initStickyCta() {
     const hero = document.getElementById('heroCta') || document.querySelector('.hero');
     if (!stickyCta || !hero) return;
 
-    // Show the sticky button while neither the hero CTA nor the final CTA is on
-    // screen — it duplicates whichever badge the user can already see.
-    const finalCta = document.querySelector('.final-cta-section');
-    const inView = new Map();
-    const update = () => {
-        const anyCtaVisible = [...inView.values()].some(Boolean);
-        stickyCta.classList.toggle('visible', !anyCtaVisible);
-    };
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => inView.set(entry.target, entry.isIntersecting));
-        update();
-    }, { threshold: 0 });
-
-    observer.observe(hero);
-    if (finalCta) observer.observe(finalCta);
+    // Once the hero button has scrolled up out of sight, the sticky button stays
+    // to the end of the page; it goes away only when the hero button is back.
+    // It used to hide over every other badge, and a button that comes and goes
+    // while she scrolls reads as a glitch.
+    new IntersectionObserver(([entry]) => {
+        stickyCta.classList.toggle('visible', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+    }, { threshold: 0 }).observe(hero);
 }
 
 
