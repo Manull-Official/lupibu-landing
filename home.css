@@ -282,6 +282,14 @@ h1, h2 {
    and the store badge. Everything but the picture has a fixed height (455 px is kept for it), so the picture takes what is left
    of the visible screen (svh: Safari's bars count), between 150 px and its full size. */
 .hero-bears { display: block; width: auto; max-width: min(100%, 640px); max-height: clamp(150px, calc(100vh - 455px), 410px); max-height: clamp(150px, calc(100svh - 455px), 410px); margin: 0 auto; }
+/* An ad brings its own line under the headline (home.js, matchAd): two more rows of text, sometimes a third row of the
+   headline. The picture gives up that height, so the store badge and the trial line stay on the first screen. */
+@media (max-width: 899.98px) {
+    .hero:has(.lead) .hero-bears { max-height: clamp(96px, calc(100svh - 530px), 410px); }
+}
+@media (max-width: 899.98px) and (max-height: 600px) {
+    .hero:has(.lead) .bubbles span:last-child { display: none; }
+}
 .edge { position: absolute; left: 0; bottom: -1px; z-index: 3; display: block; width: 100%; height: max(64px, 6.25vw); }
 
 /* ---------- 2. Relief: one table, her day without and with ---------- */
@@ -741,7 +749,7 @@ html:has(.sheet[open]) { overflow: hidden; }
 .footer-link { color: var(--on-night); text-decoration: none; }
 .footer-link:hover { color: #fff; }
 .footer-reach .footer-link { padding: 3px 0; font-weight: 600; }
-/* the three networks sit beside the name; they are the app's icon set, one line weight for all three */
+/* the network sits beside the name; its icon is from the app's set */
 .footer-social { display: flex; gap: 0; margin-right: -10px; }
 .social-link { display: grid; place-items: center; width: 40px; height: 40px; color: var(--on-night); }
 .social-link:hover { color: #fff; }

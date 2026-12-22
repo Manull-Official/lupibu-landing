@@ -6,7 +6,7 @@
  *   landing_viewed      { lang, path, referrer_domain }
  *   landing_screen_seen { screen: compare|reviews|start on the home page, tool on /tools/; lang } once a visit per screen,
  *                       when its heading comes into view: it shows where on the page a visit ends
- *   store_cta_clicked   { position: hero|sticky|final, lang }
+ *   store_cta_clicked   { position: hero|sticky|final|tool, lang }
  *   lang_switched       { to, lang }
  *   tool_used           { lang } once a visit, when she changes the age or the
  *                       wake-up time. The values she enters never leave the page.
@@ -117,7 +117,9 @@ var LUPIBU_PT = '128285381';
                     ? 'sticky'
                     : a.closest('.final-cta-section')
                       ? 'final'
-                      : 'hero';
+                      : a.closest('#tool')
+                        ? 'tool'
+                        : 'hero';
                 posthog.capture('store_cta_clicked', { position: position, lang: lang() });
             }
             var opt = ev.target.closest && ev.target.closest('.lang-option');

@@ -156,6 +156,7 @@ function localizeTools(lang) {
     s = s.replace(/(name="twitter:description" content=")[^"]*(")/, `$1${desc}$2`);
     s = s.replace(/(property="og:url" content=")[^"]*(")/, `$1${SITE}/${lang}/tools/$2`);
     s = s.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${SITE}/${lang}/tools/">`);
+    if (lang === 'en') s = s.replaceAll('assets/appstore-badge-ru.svg', 'assets/appstore-badge.svg');
     s = s.replace('<a href="/" class="logo">', `<a href="/${lang}/" class="logo">`);
     s = s.replace('<a href="/" class="back-link home-link">', `<a href="/${lang}/" class="back-link home-link">`);
 
