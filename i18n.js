@@ -219,14 +219,14 @@ const translations = {
         // 05 Market
         // 06 Status
         // 07 Founder
-        'hero.sleep-forecast.title': "Каждый день время сна разное",
-        'hero.sleep-forecast.subtitle': "Следующее видно заранее, по тому, как спал Ваш малыш",
+        'hero.sleep-forecast.title': "Когда укладывать, видно заранее",
+        'hero.sleep-forecast.subtitle': "Время следующего\u00a0сна подстраивается под\u00a0ритм Вашего\u00a0малыша",
         'hero.night-sleep.title': "Ночью тоже есть у кого спросить",
         'hero.night-sleep.subtitle': "Ответ учтёт, как Ваш малыш спал и ел в последние недели",
-        'hero.feeding.title': "Ночью не до того, чтобы помнить сторону",
-        'hero.feeding.subtitle': "Одно нажатие, и таймер уже идёт с нужной стороны",
-        'hero.newborn.title': "В первые недели всё не упомнить",
-        'hero.newborn.subtitle': "Когда малыш ел и сколько спал, можно посмотреть в любой момент",
+        'hero.feeding.title': "С\u00a0какой груди начать, видно сразу",
+        'hero.feeding.subtitle': "Одно касание, и\u00a0таймер кормления уже идёт",
+        'hero.newborn.title': "В\u00a0первые недели всего не\u00a0упомнить",
+        'hero.newborn.subtitle': "Отмечайте сон и\u00a0кормления, и\u00a0через неделю будет виден ритм малыша",
     },
 
     // ============================================
